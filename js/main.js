@@ -39,6 +39,7 @@
   // ---------- Scroll: Kopf, Fortschritt, Parallaxe, Ablauf-Linie ----------
   var kopf = document.querySelector(".kopf");
   var ablauf = document.querySelector(".ablauf");
+  var bildbaender = Array.prototype.slice.call(document.querySelectorAll(".bildband"));
   var geplant = false;
   function beimScrollen() {
     geplant = false;
@@ -47,6 +48,14 @@
     root.style.setProperty("--fortschritt", max > 0 ? (y / max).toFixed(4) : 0);
     if (!ruhig) root.style.setProperty("--scroll", Math.min(y, 1200));
     if (kopf) kopf.classList.toggle("gescrollt", y > 10);
+    if (!ruhig) {
+      bildbaender.forEach(function (b) {
+        var r = b.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        b.querySelector("img").style.setProperty("--band", (p * -12).toFixed(2) + "%");
+      });
+    }
     if (ablauf) {
       var r = ablauf.getBoundingClientRect();
       var p = (window.innerHeight * 0.75 - r.top) / r.height;
