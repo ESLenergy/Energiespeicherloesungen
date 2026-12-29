@@ -123,11 +123,12 @@
         "Firma: " + f.firma.value.trim(),
         "Telefon: " + f.telefon.value.trim(),
         "Ort des Betriebs: " + f.ort.value.trim(),
+        "Interesse: " + f.interesse.value,
         "Freie Anschlussleistung: " + f.kw.value.trim(),
         "",
         f.nachricht.value.trim()
       ];
-      var betreff = "Standort-Check" + (f.firma.value.trim() ? ": " + f.firma.value.trim() : "");
+      var betreff = (f.interesse.value === "Speicher pachten" ? "Standort-Check" : f.interesse.value) + (f.firma.value.trim() ? ": " + f.firma.value.trim() : "");
       window.location.href = "mailto:info@esl.energy?subject=" + encodeURIComponent(betreff) +
         "&body=" + encodeURIComponent(zeilen.join("\n"));
     });

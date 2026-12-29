@@ -342,6 +342,8 @@ svg { flex-shrink: 0; }
   border-radius: 12px; background: var(--akzent-hell); color: var(--akzent);
 }
 .karte p { color: var(--text-2); margin: 0; }
+.leistung-tag { font-size: var(--s-1); font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--akzent) !important; margin-bottom: 0.35rem !important; }
+.leistung h3 { margin-bottom: 0.6rem; }
 @media (max-width: 900px) { .karten { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .karten { grid-template-columns: 1fr; } }
 
@@ -542,12 +544,12 @@ a.kontakt-zeile:hover { color: #6ee7b7; }
 .formular-titel { font-weight: 800; font-size: var(--s1); font-stretch: 110%; margin: 0 0 0.25rem; }
 .formular-zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
 .formular label { display: grid; gap: 0.35rem; font-weight: 600; font-size: var(--s-1); }
-.formular input, .formular textarea {
+.formular input, .formular textarea, .formular select {
   font: inherit; font-size: 1rem; color: var(--text); background: var(--bg);
   border: 1px solid var(--linie); border-radius: 10px; padding: 0.7rem 0.85rem; width: 100%; min-width: 0;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.formular input:focus, .formular textarea:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 3px var(--akzent-hell); }
+.formular input:focus, .formular textarea:focus, .formular select:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 3px var(--akzent-hell); }
 .formular textarea { resize: vertical; }
 .formular .button { justify-self: start; margin-top: 0.25rem; }
 .formular-hinweis { font-size: var(--s-1); color: var(--text-2); margin: 0; }
