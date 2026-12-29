@@ -354,12 +354,35 @@ svg { flex-shrink: 0; }
 .leistung { isolation: isolate; overflow: hidden; }
 .leistung-bild + svg { z-index: 1; }
 
-/* Bildband mit Parallaxe */
-.bildband { position: relative; overflow: hidden; isolation: isolate; min-height: clamp(18rem, 55vh, 32rem); display: flex; align-items: flex-end; }
-.bildband img { position: absolute; inset: -15% 0; width: 100%; height: 130%; object-fit: cover; z-index: -2; transform: translateY(var(--band, 0px)); will-change: transform; }
-.bildband::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 20, 12, 0.05) 30%, rgba(4, 20, 12, 0.78)); }
-.bildband-text { color: #fff; font-size: clamp(1.5rem, 3.6vw, 2.6rem); font-weight: 780; font-stretch: 110%; line-height: 1.15; letter-spacing: -0.01em; max-width: 24ch; margin: 0; padding: clamp(2.5rem, 6vw, 4.5rem) 0; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35); }
-.bildband-text em { font-style: normal; color: #6ee7b7; }
+/* Immersives Scrollen: Bilder bleiben stehen, Texte ziehen darüber */
+.story { position: relative; background: #04140c; color: #fff; }
+.story-buehne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.story-bilder {
+  position: absolute; inset: 0; overflow: hidden;
+  clip-path: inset(calc(var(--auf, 0) * 9%) calc(var(--auf, 0) * 7%) round calc(var(--auf, 0) * 36px));
+}
+.story-bilder::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 20, 12, 0.25), rgba(4, 20, 12, 0.15) 40%, rgba(4, 20, 12, 0.75)); }
+.story-bild {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(var(--zoom, 1.12)); transition: opacity 1s ease; will-change: transform, opacity;
+}
+.story-bild.aktiv { opacity: 1; }
+.story-texte { position: relative; margin-top: -100vh; margin-top: -100svh; }
+.story-schritt { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+.story-text {
+  font-size: clamp(1.9rem, 5vw, 4rem); font-weight: 780; font-stretch: 110%; line-height: 1.08; letter-spacing: -0.02em;
+  max-width: 17ch; margin: 0; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.4);
+  opacity: 0.15; transform: translateY(1.5rem); transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.story-schritt.aktiv .story-text { opacity: 1; transform: none; }
+.story-text em { font-style: normal; color: #6ee7b7; }
+.story-cta { margin-top: 2rem; }
+#story-ende .story-schritt { min-height: 150vh; min-height: 150svh; }
+@media (prefers-reduced-motion: reduce) {
+  .story-bilder { clip-path: none; }
+  .story-bild { transform: none; transition: none; }
+  .story-text { opacity: 1; transform: none; }
+}
 @media (max-width: 900px) { .karten { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .karten { grid-template-columns: 1fr; } }
 

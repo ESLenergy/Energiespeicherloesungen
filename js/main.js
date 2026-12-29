@@ -39,7 +39,28 @@
   // ---------- Scroll: Kopf, Fortschritt, Parallaxe, Ablauf-Linie ----------
   var kopf = document.querySelector(".kopf");
   var ablauf = document.querySelector(".ablauf");
-  var bildbaender = Array.prototype.slice.call(document.querySelectorAll(".bildband"));
+  var stories = Array.prototype.slice.call(document.querySelectorAll(".story")).map(function (el) {
+    return { el: el, bilder: el.querySelectorAll(".story-bild"), schritte: el.querySelectorAll(".story-schritt"), rahmen: el.querySelector(".story-bilder") };
+  });
+  function storyAktualisieren(s) {
+    var vh = window.innerHeight, r = s.el.getBoundingClientRect();
+    if (r.bottom < -vh || r.top > vh * 1.5) return;
+    var aktiv = 0;
+    for (var i = 0; i < s.schritte.length; i++) {
+      var sr = s.schritte[i].getBoundingClientRect();
+      if (sr.top < vh * 0.6) aktiv = i;
+      s.schritte[i].classList.toggle("aktiv", sr.top < vh * 0.7 && sr.bottom > vh * 0.3);
+    }
+    for (var k = 0; k < s.bilder.length; k++) s.bilder[k].classList.toggle("aktiv", k === aktiv);
+    if (ruhig) return;
+    // Einfahren: Bild startet als abgerundete Karte und wächst auf volle Breite
+    s.rahmen.style.setProperty("--auf", Math.max(0, Math.min(1, r.top / vh)).toFixed(3));
+    // Langsamer Zoom über die ganze Strecke
+    var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+    var b = s.bilder[aktiv];
+    var lokal = p * s.bilder.length - aktiv;
+    b.style.setProperty("--zoom", (1.14 - 0.1 * Math.max(0, Math.min(1, lokal))).toFixed(4));
+  }
   var geplant = false;
   function beimScrollen() {
     geplant = false;
@@ -48,14 +69,7 @@
     root.style.setProperty("--fortschritt", max > 0 ? (y / max).toFixed(4) : 0);
     if (!ruhig) root.style.setProperty("--scroll", Math.min(y, 1200));
     if (kopf) kopf.classList.toggle("gescrollt", y > 10);
-    if (!ruhig) {
-      bildbaender.forEach(function (b) {
-        var r = b.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
-        var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        b.querySelector("img").style.setProperty("--band", (p * -12).toFixed(2) + "%");
-      });
-    }
+    stories.forEach(storyAktualisieren);
     if (ablauf) {
       var r = ablauf.getBoundingClientRect();
       var p = (window.innerHeight * 0.75 - r.top) / r.height;
